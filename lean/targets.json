@@ -24,6 +24,30 @@
           "value": "该等式检验可直接计算的负性是否等于关联度量层级中的 PPT 纠缠度量。该层级用同一种距离度量不同类型的量子关联。"
         }
       },
+      "review": {
+        "boundary_cases": "If either local dimension is zero, the matrix trace is zero and a density matrix cannot exist. Local dimension one remains included. A PPT input itself is feasible and yields zero distance and zero negativity.",
+        "correspondence": {
+          "conclusion": "The real infimum of half the trace norm of the difference of the two partial transposes equals the trace norm of the input partial transpose minus one, with that entire difference divided by two.",
+          "correspondence": "The two Fin indices encode the two local bases. The set under sInf is exactly the image of the PPT states under the map taking the partial transpose distance from the given input.",
+          "definitions": "The target uses trace-one positive semidefinite density matrices, the second-factor partial transpose in the computational basis, and the real trace of the positive square root of the conjugate-transpose product.",
+          "hypotheses": "The input is any bipartite density matrix. Each comparison matrix is a density matrix on the same space and its second-factor partial transpose is also positive semidefinite.",
+          "reviewer": "site-review-jwWFxzVf5T2k0IS-1TqxVVQdx8Oumgm4ztu1miMCGu0",
+          "scope": "The frozen target concerns all finite local dimensions independently. The paper establishes the general lower bound and equality on a subclass in Section 2.2. The equal-dimension specialization is enough for the separate upstream refutation.",
+          "source_statement": "Conjecture 1 on printed page 5 asks for equality of the infimum over PPT states and the input negativity. Page 3 Notation and Definition 1 specify its domain and both quantities."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix order, positive semidefiniteness, trace, adjoint, and the continuous functional calculus square root. The separate Solution file invokes the fixed TrureTuring declaration.",
+        "domains": "The matrices have complex entries and both indices range over Fin dA × Fin dB. Distances, negativity, and the infimum are real-valued.",
+        "evidence": {
+          "audit_sha256": "8d714d08395a1ce0b216e318b1f3ea777e2f545732e67d1de7a3bb044331839e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d643df217023b74320ef69767ac50f42e5da56aab57ad854d55d3e5c19afef54"
+        },
+        "nonvacuity": "For positive local dimensions, the projector on the first computational product basis vector has trace one, is positive semidefinite, and is fixed by partial transpose. It supplies a feasible state, and nonnegative trace norms bound the distance set below.",
+        "preparer": "site-publication-5c1362f49a7a7d4118f2f3658c29e5ed89b888bc",
+        "reviewer": "site-review-jwWFxzVf5T2k0IS-1TqxVVQdx8Oumgm4ztu1miMCGu0",
+        "source_sha256": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d",
+        "target_digest": "f67f2d23ef408978d40c3b6695caa52250524c7ad58eb27c959acb6802bc832a"
+      },
       "source": {
         "authors": [
           "Ray Ganardi",
@@ -37,7 +61,7 @@
         "revision": "5c1362f49a7a7d4118f2f3658c29e5ed89b888bc",
         "sha256": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f67f2d23ef408978d40c3b6695caa52250524c7ad58eb27c959acb6802bc832a"
     }
   }
