@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200758-FB93-GanardiNegativityPPTDistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix any finite local dimensions $d_A,d_B\\ge 1$. Let $\\rho$ be a density matrix on $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$, and write $\\mathrm{PPT}$ for the set of states with positive partial transpose on this same space. Does\n$$\n\\inf_{\\sigma\\in\\mathrm{PPT}} d_T(\\rho,\\sigma)=N(\\rho)\n$$\nhold for every such $\\rho$ and all such dimensions? Here\n$$\nd_T(\\rho,\\sigma)=\\frac12\\|\\rho^{T_B}-\\sigma^{T_B}\\|_1,\n\\qquad\nN(\\rho)=\\frac12\\bigl(\\|\\rho^{T_B}\\|_1-1\\bigr).\n$$",
+          "title": "Ganardi–Miller–Paterek–Żukowski Conjecture 1 on negativity and partial transpose distance to PPT states",
+          "value": "The equality asks whether computable negativity coincides with the PPT member of a hierarchy that measures several kinds of correlations in bipartite quantum states using the same distance."
+        },
+        "zh": {
+          "statement": "取任意有限局部维度 $d_A,d_B\\ge 1$，令 $\\rho$ 为 $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$ 上的密度矩阵。记同一空间上部分转置为半正定的态所成的集合为 $\\mathrm{PPT}$。对所有这样的维度与密度矩阵，下式是否成立？\n$$\n\\inf_{\\sigma\\in\\mathrm{PPT}} d_T(\\rho,\\sigma)=N(\\rho).\n$$\n其中\n$$\nd_T(\\rho,\\sigma)=\\frac12\\|\\rho^{T_B}-\\sigma^{T_B}\\|_1,\n\\qquad\nN(\\rho)=\\frac12\\bigl(\\|\\rho^{T_B}\\|_1-1\\bigr).\n$$",
+          "title": "Ganardi 等人关于负性与到 PPT 态集的部分转置距离的猜想 1",
+          "value": "该等式检验可直接计算的负性是否等于关联度量层级中的 PPT 纠缠度量。该层级用同一种距离度量不同类型的量子关联。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ray Ganardi",
+          "Marek Miller",
+          "Tomasz Paterek",
+          "Marek Żukowski"
+        ],
+        "locator": "arXiv:2111.11887v2, §2.1, Conjecture 1, printed p. 5.",
+        "path": "README.md",
+        "prior_credit": "Ganardi, Miller, Paterek, and Żukowski posed the equality in Conjecture 1. In §2.2 they established the lower bound in Eq. (9) and equality for states of positive binegativity. TrureTuring’s cited theorem formally refutes the equality for a two-qutrit state, which also refutes the claim with independent local dimensions.",
+        "revision": "5c1362f49a7a7d4118f2f3658c29e5ed89b888bc",
+        "sha256": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d"
+      },
+      "state": "preparing",
+      "target_digest": "f67f2d23ef408978d40c3b6695caa52250524c7ad58eb27c959acb6802bc832a"
+    }
+  }
 }
