@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero dimension gives an empty product index and trace zero, making IsDensity impossible. A dimension equal to one remains admissible.",
+      "clause": "finite-bipartite-domain",
+      "conclusion": "The equality is required for every pair of positive finite local dimensions and every allowed input.",
+      "definitions": "Matrix rows and columns each use ordered pairs of local basis indices. Complex entries give the operators on the tensor product.",
+      "dependencies": "Fin, the product index, and Matrix encode the finite-dimensional bipartite operator domain in Mathlib.",
+      "hypotheses": "The implication restricts each complex input matrix to a density matrix on the indexed bipartite space.",
+      "nonvacuity": "At every positive dimension pair the computational product-basis projector defines a trace-one positive input.",
+      "quantifiers": "Lean universally quantifies dA, dB, and the input matrix rho. The two dimensions can be unequal and vary independently.",
+      "scope_and_credit": "The domain is the finite bipartite reading of the four authors’ Conjecture 1. The separately cited refutation uses one equal-dimension pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the empty-dimensional matrix and still admits positive semidefinite matrices of deficient rank.",
+      "clause": "density-matrix",
+      "conclusion": "The type and domain restrictions implement the paper’s density operators for both arguments of the distance.",
+      "definitions": "IsDensity is the conjunction of matrix positive semidefiniteness and matrix trace equal to one in the complex numbers.",
+      "dependencies": "The predicate uses Mathlib Matrix.PosSemidef and Matrix.trace at the same complex product index.",
+      "hypotheses": "The input must satisfy both conditions. The comparison matrix must also satisfy both before its partial transpose is tested.",
+      "nonvacuity": "A single rank-one computational basis projector is positive semidefinite with trace one whenever both dimensions are positive.",
+      "quantifiers": "The same density predicate applies to every input matrix rho and to each comparison matrix sigma considered in the infimum.",
+      "scope_and_credit": "This is the standard density-operator condition used by the authors in Notation and explicitly invoked in Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness permits zero eigenvalues in sigma or its partial transpose. If either local dimension is one, every density matrix is PPT.",
+      "clause": "ppt-comparison-set",
+      "conclusion": "The real values in the infimum are taken over precisely the same-space PPT comparison states of Conjecture 1.",
+      "definitions": "Membership of sigma in PPT means sigma is a density matrix and its second-factor partial transpose is positive semidefinite.",
+      "dependencies": "The comparison predicate combines IsDensity, partialTransposeB and Mathlib matrix positive semidefiniteness.",
+      "hypotheses": "Both positivity conditions and trace one are required for sigma. The input rho is assumed to be a density matrix.",
+      "nonvacuity": "A computational product-basis projector is a density matrix and is fixed by partial transpose, providing a PPT comparison.",
+      "quantifiers": "The existential sigma inside the real-valued set ranges over all matrices on the same bipartite space as the given rho.",
+      "scope_and_credit": "The PPT set is the authors’ Notation on page 3 and the same set used in the quantified infimum on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the second factor has dimension one, exchanging its unique indices gives the identity operation.",
+      "clause": "second-factor-partial-transpose",
+      "conclusion": "Both occurrences of partial transpose in the distance and the one in negativity use the same second-factor operation.",
+      "definitions": "The entry formula interchanges the two second-factor indices j and ell, keeping the first-factor indices i and k at their original positions.",
+      "dependencies": "The operation is a matrix entry function on product indices and uses the standard Fin computational bases.",
+      "hypotheses": "The same computational basis of the second factor is used for rho and sigma. The entry formula itself accepts arbitrary matrices.",
+      "nonvacuity": "For dimensions greater than one the different second-factor indices can be exchanged, and the operation also acts on product-basis projectors.",
+      "quantifiers": "The expression is defined on all complex matrices of the given shape and evaluates at each pair of product-basis indices.",
+      "scope_and_credit": "The entry formula spells out the authors’ second-subsystem computational-basis convention from Notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm is zero on the zero matrix. The positive square root also applies to singular adjoint products.",
+      "clause": "trace-norm",
+      "conclusion": "Taking the real part of the trace of the positive square root computes the real trace norm from the paper.",
+      "definitions": "The adjoint-times-matrix product is positive semidefinite. Mathlib uses its positive functional calculus square root, whose trace is real.",
+      "dependencies": "Matrix adjoint, multiplication, trace, and CFC.sqrt under the matrix order implement the Schatten one-norm expression.",
+      "hypotheses": "The norm needs no positivity or trace-one condition on X, so it applies to partial transposes and to their difference.",
+      "nonvacuity": "For a rank-one orthogonal projector the square root is the same projector and its trace norm is one.",
+      "quantifiers": "The local trace norm is defined for every complex matrix of the given finite square shape.",
+      "scope_and_credit": "The trace norm is as specified by Ganardi, Miller, Paterek, and Żukowski in Notation on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking sigma equal to rho makes the distance zero and is feasible in the infimum when rho is PPT.",
+      "clause": "partial-transpose-distance",
+      "conclusion": "The Lean real value t is exactly d_T(rho,sigma), with the subtraction inside the norm and the division by two outside it.",
+      "definitions": "The distance is the trace norm of the difference of the two partial transposes multiplied by one half.",
+      "dependencies": "The expression uses the same local partial transpose and trace norm on both matrix arguments, with real division by two.",
+      "hypotheses": "Definition 1 takes two density matrices on one space. The target also imposes PPT on sigma because the infimum is over PPT.",
+      "nonvacuity": "The trace norm is nonnegative and finite, and the PPT product-basis projector supplies at least one real distance value.",
+      "quantifiers": "For every admissible comparison matrix sigma, the real variable t is constrained to its distance from the fixed input rho.",
+      "scope_and_credit": "The factor of one half and the partial transpose on each argument come directly from the four authors’ Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When rho is PPT, its partial transpose is positive semidefinite with trace one and has negativity zero.",
+      "clause": "negativity",
+      "conclusion": "The right-hand side of the Lean target is the real negativity N(rho) from the paper’s Notation.",
+      "definitions": "The formula subtracts one from the trace norm of the input’s second-factor partial transpose and then divides the result by two.",
+      "dependencies": "The right-hand side uses partialTransposeB and traceNorm with real subtraction and division.",
+      "hypotheses": "The input is a density matrix, so its trace is one and partial transposition preserves that trace.",
+      "nonvacuity": "Any positive dimension pair admits a product-basis projector, giving a well-defined zero value of the negativity.",
+      "quantifiers": "Negativity is evaluated for the input rho at each pair of finite dimensions, independently of the comparison sigma.",
+      "scope_and_credit": "The authors use the negativity given on page 3. Section 2.2 establishes that it lower-bounds the PPT distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density hypothesis excludes empty systems. For a PPT input the infimum and the negativity both vanish, consistent with Conjecture 1.",
+      "clause": "conjectured-infimum-equality",
+      "conclusion": "The Lean proposition asserts equality between the PPT distance infimum and negativity. The general lower bound appears separately as Eq. (9).",
+      "definitions": "The set of real numbers under sInf is the image of the PPT comparison set under the partial transpose distance from rho.",
+      "dependencies": "The target uses the real infimum and the local matrix definitions. The separately pinned TrureTuring result is invoked by the solution.",
+      "hypotheses": "A density input and the PPT comparison predicate suffice. The authors’ equality for positive binegativity is a separately established subclass result.",
+      "nonvacuity": "A PPT computational product projector gives a distance value in each allowed space, and zero is a lower bound for all the values.",
+      "quantifiers": "Every finite bipartite density matrix is covered. For each input the infimum ranges over distances to every same-space PPT state.",
+      "scope_and_credit": "The four paper authors posed the universal equality. The fixed TrureTuring result refutes the equal-local-dimension specialization, so the same counterexample refutes this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d643df217023b74320ef69767ac50f42e5da56aab57ad854d55d3e5c19afef54",
+  "repository": "lean4human/L4H-20261209-200758-FB93-GanardiNegativityPPTDistance",
+  "reviewer_operation": "site-review-jwWFxzVf5T2k0IS-1TqxVVQdx8Oumgm4ztu1miMCGu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the complete finite-dimensional statement of Conjecture 1 on printed page 5 and the definitions in Notation and Definition 1 on page 3. The frozen manuscript and Lean target agree on both independent local dimensions, the input density matrix, the same-space PPT comparison set, second-factor transposition, the trace norm, the factors of one half, and the real infimum equality. Section 2.2 supplies the lower bound and the equality for states with positive binegativity. Appendix B gives an equivalent form of Conjecture 1. The fixed TrureTuring counterexample is separately credited.",
+  "source_digest": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d",
+  "target_id": "proposition"
+}

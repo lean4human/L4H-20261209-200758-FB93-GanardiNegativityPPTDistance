@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix any finite local dimensions $d_A,d_B\\ge 1$. Let $\\rho$ be a density matrix on $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$",
+      "id": "finite-bipartite-domain",
+      "lean_fragment": "∀ (dA dB : ℕ) (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    GanardiPPTDistance.IsDensity ρ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density-matrix",
+      "lean_fragment": "A.PosSemidef ∧ A.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\mathrm{PPT}$ consists of the density matrices $\\sigma$ for which $\\sigma^{T_B}$ is also positive semidefinite.",
+      "id": "ppt-comparison-set",
+      "lean_fragment": "GanardiPPTDistance.IsDensity σ ∧\n        (GanardiPPTDistance.partialTransposeB σ).PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial transpose acts in the computational basis of $B$, so $(X^{T_B})_{(i,j),(k,\\ell)}=X_{(i,\\ell),(k,j)}$.",
+      "id": "second-factor-partial-transpose",
+      "lean_fragment": "fun (i, j) (k, l) => A (i, l) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace norm is $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$.",
+      "id": "trace-norm",
+      "lean_fragment": "RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_T(\\rho,\\sigma)=\\frac12\\|\\rho^{T_B}-\\sigma^{T_B}\\|_1,",
+      "id": "partial-transpose-distance",
+      "lean_fragment": "t = GanardiPPTDistance.traceNorm\n          (GanardiPPTDistance.partialTransposeB ρ -\n            GanardiPPTDistance.partialTransposeB σ) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(\\rho)=\\frac12\\bigl(\\|\\rho^{T_B}\\|_1-1\\bigr).",
+      "id": "negativity",
+      "lean_fragment": "(GanardiPPTDistance.traceNorm (GanardiPPTDistance.partialTransposeB ρ) - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\inf_{\\sigma\\in\\mathrm{PPT}} d_T(\\rho,\\sigma)=N(\\rho)",
+      "id": "conjectured-infimum-equality",
+      "lean_fragment": "sInf {t : ℝ | ∃ σ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ,\n        GanardiPPTDistance.IsDensity σ ∧\n        (GanardiPPTDistance.partialTransposeB σ).PosSemidef ∧\n        t = GanardiPPTDistance.traceNorm\n          (GanardiPPTDistance.partialTransposeB ρ -\n            GanardiPPTDistance.partialTransposeB σ) / 2} =\n      (GanardiPPTDistance.traceNorm (GanardiPPTDistance.partialTransposeB ρ) - 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c1362f49a7a7d4118f2f3658c29e5ed89b888bc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states Conjecture 1 as a universal equality on finite bipartite complex systems with independently varying local dimensions. The fixed TrureTuring result refutes its equal-dimension specialization using a two-qutrit state, which suffices to refute the universal equality.",
+      "credit": "Ray Ganardi, Marek Miller, Tomasz Paterek, and Marek Żukowski posed Conjecture 1 in arXiv:2111.11887v2 and proved the lower bound and the positive-binegativity case in Section 2.2. The fixed TrureTuring result is the cited formal refutation of the general conjecture.",
+      "motivation": "The paper builds a hierarchy of bipartite correlation quantifiers from the same distance. Conjecture 1 asks whether the computable negativity already equals the distance to the PPT member of that hierarchy.",
+      "statement": "Fix any finite local dimensions $d_A,d_B\\ge 1$. Let $\\rho$ be a density matrix on $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$, and write $\\mathrm{PPT}$ for the set of states with positive partial transpose on this same space. Does\n$$\n\\inf_{\\sigma\\in\\mathrm{PPT}} d_T(\\rho,\\sigma)=N(\\rho)\n$$\nhold for every such $\\rho$ and all such dimensions? Here\n$$\nd_T(\\rho,\\sigma)=\\frac12\\|\\rho^{T_B}-\\sigma^{T_B}\\|_1,\n\\qquad\nN(\\rho)=\\frac12\\bigl(\\|\\rho^{T_B}\\|_1-1\\bigr).\n$$",
+      "title": "Ganardi–Miller–Paterek–Żukowski Conjecture 1 on negativity and partial transpose distance to PPT states"
+    },
+    "zh": {
+      "contribution": "Lean 目标把猜想 1 表述为有限维复二分系统上的全称等式，并独立量化两个局部维度。固定 TrureTuring 声明以双 qutrit 态否证等维情形，从而否证全称等式。",
+      "credit": "Ray Ganardi、Marek Miller、Tomasz Paterek 与 Marek Żukowski 在 arXiv:2111.11887v2 中提出猜想 1，并在第 2.2 节证明一般下界及正双负性情形的等式。全称等式的形式化否证引用固定 TrureTuring 声明。",
+      "motivation": "作者用同一种距离构建二分量子系统的关联度量层级。猜想 1 询问可直接计算的负性是否等于到 PPT 态集的部分转置距离。",
+      "statement": "取任意有限局部维度 $d_A,d_B\\ge 1$，令 $\\rho$ 为 $\\mathbb C^{d_A}\\otimes\\mathbb C^{d_B}$ 上的密度矩阵。记同一空间上部分转置为半正定的态所成的集合为 $\\mathrm{PPT}$。对所有这样的维度与密度矩阵，下式是否成立？\n$$\n\\inf_{\\sigma\\in\\mathrm{PPT}} d_T(\\rho,\\sigma)=N(\\rho).\n$$\n其中\n$$\nd_T(\\rho,\\sigma)=\\frac12\\|\\rho^{T_B}-\\sigma^{T_B}\\|_1,\n\\qquad\nN(\\rho)=\\frac12\\bigl(\\|\\rho^{T_B}\\|_1-1\\bigr).\n$$",
+      "title": "Ganardi 等人关于负性与到 PPT 态集的部分转置距离的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200758-FB93-GanardiNegativityPPTDistance",
+  "review_scope": {
+    "boundary_cases": "If either local dimension is zero, the matrix trace is zero and a density matrix cannot exist. Local dimension one remains included. A PPT input itself is feasible and yields zero distance and zero negativity.",
+    "correspondence": {
+      "conclusion": "The real infimum of half the trace norm of the difference of the two partial transposes equals the trace norm of the input partial transpose minus one, with that entire difference divided by two.",
+      "correspondence": "The two Fin indices encode the two local bases. The set under sInf is exactly the image of the PPT states under the map taking the partial transpose distance from the given input.",
+      "definitions": "The target uses trace-one positive semidefinite density matrices, the second-factor partial transpose in the computational basis, and the real trace of the positive square root of the conjugate-transpose product.",
+      "hypotheses": "The input is any bipartite density matrix. Each comparison matrix is a density matrix on the same space and its second-factor partial transpose is also positive semidefinite.",
+      "reviewer": "site-review-jwWFxzVf5T2k0IS-1TqxVVQdx8Oumgm4ztu1miMCGu0",
+      "scope": "The frozen target concerns all finite local dimensions independently. The paper establishes the general lower bound and equality on a subclass in Section 2.2. The equal-dimension specialization is enough for the separate upstream refutation.",
+      "source_statement": "Conjecture 1 on printed page 5 asks for equality of the infimum over PPT states and the input negativity. Page 3 Notation and Definition 1 specify its domain and both quantities."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix order, positive semidefiniteness, trace, adjoint, and the continuous functional calculus square root. The separate Solution file invokes the fixed TrureTuring declaration.",
+    "domains": "The matrices have complex entries and both indices range over Fin dA × Fin dB. Distances, negativity, and the infimum are real-valued.",
+    "nonvacuity": "For positive local dimensions, the projector on the first computational product basis vector has trace one, is positive semidefinite, and is fixed by partial transpose. It supplies a feasible state, and nonnegative trace norms bound the distance set below.",
+    "preparer": "site-publication-5c1362f49a7a7d4118f2f3658c29e5ed89b888bc",
+    "reviewer": "site-review-jwWFxzVf5T2k0IS-1TqxVVQdx8Oumgm4ztu1miMCGu0",
+    "source_sha256": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d",
+    "target_digest": "f67f2d23ef408978d40c3b6695caa52250524c7ad58eb27c959acb6802bc832a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ray Ganardi",
+      "Marek Miller",
+      "Tomasz Paterek",
+      "Marek Żukowski"
+    ],
+    "locator": "arXiv:2111.11887v2, §2.1, Conjecture 1, printed p. 5.",
+    "path": "README.md",
+    "prior_credit": "Ganardi, Miller, Paterek, and Żukowski posed the equality in Conjecture 1. In §2.2 they established the lower bound in Eq. (9) and equality for states of positive binegativity. TrureTuring’s cited theorem formally refutes the equality for a two-qutrit state, which also refutes the claim with independent local dimensions.",
+    "revision": "5c1362f49a7a7d4118f2f3658c29e5ed89b888bc",
+    "sha256": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d"
+  },
+  "source_digest": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d",
+  "sources": {
+    "README.md": {
+      "sha256": "e870b3079641c5211afb40ee96ecd637204047ecbf4b26f172038203297e997d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\n/-- Partial transposition in the computational basis of the second factor. -/\ndef GanardiPPTDistance.partialTransposeB {dA dB : ℕ}\n    (A : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) :\n    Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ :=\n  fun (i, j) (k, l) => A (i, l) (k, j)\n\n/-- A density matrix is positive semidefinite and has trace one. -/\ndef GanardiPPTDistance.IsDensity {dA dB : ℕ}\n    (A : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) : Prop :=\n  A.PosSemidef ∧ A.trace = 1\n\n/-- The trace norm is the real trace of the positive square root of Aᴴ * A. -/\nnoncomputable def GanardiPPTDistance.traceNorm {dA dB : ℕ}\n    (A : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Conjecture 1 for arbitrary finite local dimensions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (dA dB : ℕ) (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    GanardiPPTDistance.IsDensity ρ →\n    sInf {t : ℝ | ∃ σ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ,\n        GanardiPPTDistance.IsDensity σ ∧\n        (GanardiPPTDistance.partialTransposeB σ).PosSemidef ∧\n        t = GanardiPPTDistance.traceNorm\n          (GanardiPPTDistance.partialTransposeB ρ -\n            GanardiPPTDistance.partialTransposeB σ) / 2} =\n      (GanardiPPTDistance.traceNorm (GanardiPPTDistance.partialTransposeB ρ) - 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "f67f2d23ef408978d40c3b6695caa52250524c7ad58eb27c959acb6802bc832a"
+  },
+  "target_id": "proposition"
+}
